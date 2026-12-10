@@ -7,7 +7,7 @@ use App\Http\Controllers\LayananController;
 use App\Http\Controllers\ProfilController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman Pengunjung (Company Profile)
+// Halaman Pengunjung 
 Route::get('/', function () {
     return view('beranda');
 })->name('beranda');
