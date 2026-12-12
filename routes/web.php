@@ -40,7 +40,7 @@ Route::middleware('admin')->prefix('admin')->group(function () {
     // CRUD Data Layanan & Report PDF
     Route::get('/layanan', [LayananController::class, 'adminIndex'])->name('admin.layanan.index');
     Route::get('/layanan/pdf', [LayananController::class, 'cetakPdf'])->name('admin.layanan.pdf');
-    Route::get('/layanan/create', [LayananController::class, 'create'])->name('admin.laysanan.create');
+    Route::get('/layanan/create', [LayananController::class, 'create'])->name('admin.layanan.create');
     Route::post('/layanan', [LayananController::class, 'store'])->name('admin.layanan.store');
     Route::get('/layanan/{id}/edit', [LayananController::class, 'edit'])->name('admin.layanan.edit');
     Route::put('/layanan/{id}', [LayananController::class, 'update'])->name('admin.layanan.update');
