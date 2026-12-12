@@ -70,3 +70,9 @@ Route::middleware('admin')->prefix('admin')->group(function () {
     Route::put('/galeri/{id}', [GaleriController::class, 'update'])->name('admin.galeri.update');
     Route::delete('/galeri/{id}', [GaleriController::class, 'destroy'])->name('admin.galeri.destroy');
 });
+    Route::get('/logout', function () {
+    \Illuminate\Support\Facades\Auth::logout();
+    request()->session()->invalidate();
+    request()->session()->regenerateToken();
+    return redirect('/');
+});
