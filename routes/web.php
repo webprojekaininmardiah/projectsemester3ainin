@@ -73,5 +73,5 @@ Route::middleware('admin')->prefix('admin')->group(function () {
 Route::get('/setup-db', function () {
     \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
     \Illuminate\Support\Facades\Artisan::call('db:seed', ['--force' => true]);
-    return 'Database berhasil diisi! Silakan login.';
+    return 'SUKSES: ' . \App\Models\User::count() . ' user terdaftar di database.';
 });
