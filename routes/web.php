@@ -70,8 +70,3 @@ Route::middleware('admin')->prefix('admin')->group(function () {
     Route::put('/galeri/{id}', [GaleriController::class, 'update'])->name('admin.galeri.update');
     Route::delete('/galeri/{id}', [GaleriController::class, 'destroy'])->name('admin.galeri.destroy');
 });
-Route::get('/setup-db', function () {
-    \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-    \Illuminate\Support\Facades\Artisan::call('db:seed', ['--force' => true]);
-    return 'SUKSES: ' . \App\Models\User::count() . ' user terdaftar di database.';
-});
