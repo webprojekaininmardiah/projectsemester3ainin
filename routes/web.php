@@ -25,7 +25,7 @@ Route::get('/kontak', function () {
 // Halaman Login & Logout Manual
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/admin/login', [AuthController::class, 'login'])->name('login.post');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::match(['get', 'post'], '/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Halaman Admin (Dilindungi Middleware 'admin')
 Route::middleware('admin')->prefix('admin')->group(function () {
@@ -40,7 +40,7 @@ Route::middleware('admin')->prefix('admin')->group(function () {
     // CRUD Data Layanan & Report PDF
     Route::get('/layanan', [LayananController::class, 'adminIndex'])->name('admin.layanan.index');
     Route::get('/layanan/pdf', [LayananController::class, 'cetakPdf'])->name('admin.layanan.pdf');
-    Route::get('/layanan/create', [LayananController::class, 'create'])->name('admin.layanan.create');
+    Route::get('/layanan/create', [LayananController::class, 'create'])->name('admin.laysanan.create');
     Route::post('/layanan', [LayananController::class, 'store'])->name('admin.layanan.store');
     Route::get('/layanan/{id}/edit', [LayananController::class, 'edit'])->name('admin.layanan.edit');
     Route::put('/layanan/{id}', [LayananController::class, 'update'])->name('admin.layanan.update');
@@ -69,10 +69,4 @@ Route::middleware('admin')->prefix('admin')->group(function () {
     Route::get('/galeri/{id}/edit', [GaleriController::class, 'edit'])->name('admin.galeri.edit');
     Route::put('/galeri/{id}', [GaleriController::class, 'update'])->name('admin.galeri.update');
     Route::delete('/galeri/{id}', [GaleriController::class, 'destroy'])->name('admin.galeri.destroy');
-});
-    Route::get('/logout', function () {
-    \Illuminate\Support\Facades\Auth::logout();
-    request()->session()->invalidate();
-    request()->session()->regenerateToken();
-    return redirect('/');
 });
